@@ -2,7 +2,7 @@ import streamlit as st
 print(st)
 import requests
 
-st.title("Malla reddy Students Bootcamp")
+st.title("Malla reddy Students & RK Valley Bootcamp")
 
 t1,t2=st.tabs(["Login","Register"])
 # st.button()
@@ -13,6 +13,27 @@ with t1:
         role=st.selectbox("",["Trainer","Student"])
         login_btn=st.form_submit_button("Login")
 
+        if login_btn:
+            payload={
+                "email":email,
+                "password":password,
+                "role":role
+            }
+            res_from_be=requests.post("http://127.0.0.1:8000/login",json=payload)
+
+            main_res=res_from_be.json()
+
+            st.write(main_res)
+
+            if main_res["role"] == "Trainer":
+                st.switch_page("pages/trainer_dashboard.py")
+                # pass 
+            elif main_res["role"] == "Student":
+                st.switch_page("pages/student_dashboard.py")
+                
+            else:
+                st.switch_page("pages/invalid.py")
+                st.write("invalid user type")        
 
 with t2:
     with st.form("RegisterForm"):
@@ -32,6 +53,9 @@ with t2:
             }
 
             if password == c_password:
-                requests.post("http://127.0.0.1:8000/registration",json=payload)
+                res_from_be=requests.post("http://127.0.0.1:8000/registration",json=payload)
 
+                if res_from_be.status_code == 200:
+                    main_res=res_from_be.json()
+                    st.write(main_res)
 
