@@ -26,6 +26,11 @@ with t1:
             st.write(main_res)
 
             if main_res["role"] == "Trainer":
+                
+                st.session_state["status"]=True
+                st.session_state["role"]=main_res["role"]
+                st.session_state["id"]=main_res["id"]
+
                 st.switch_page("pages/trainer_dashboard.py")
                 # pass 
             elif main_res["role"] == "Student":

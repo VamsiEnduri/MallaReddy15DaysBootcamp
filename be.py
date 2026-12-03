@@ -11,6 +11,19 @@ sup_obj=create_client(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)
 # uvicorn filename:obj_name --reload 
 # uvicorn be:fastapi_obj --reload
 
+@fastapi_obj.post("/trainer_profiles_create")
+def create_profile(incoming_data_from_create_profile_dailog_box:dict):
+    res_from_trainer_profiles_table=sup_obj.table("trainer_profiles2").insert(incoming_data_from_create_profile_dailog_box).execute()
+    print(res_from_trainer_profiles_table)
+    main_res=res_from_trainer_profiles_table.data[0]
+    return {
+        "spec":main_res["trainer_spec"],
+        "exp":main_res["trainer_exp"],
+        "url":main_res["trainer_linked_url"]
+    }
+
+
+
 @fastapi_obj.post("/login")
 def login__(incoming_data_from_login_form :dict):
     matched_row_from_table=sup_obj.table("users").select("*").eq("email",incoming_data_from_login_form["email"]).eq("password",incoming_data_from_login_form["password"]).eq("role",incoming_data_from_login_form["role"]).execute()
