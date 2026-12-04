@@ -11,6 +11,14 @@ sup_obj=create_client(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)
 # uvicorn filename:obj_name --reload 
 # uvicorn be:fastapi_obj --reload
 
+@fastapi_obj.delete("/delete_trainer/{loggedin_trainer_id}")
+def delete_trainer__(loggedin_trainer_id : str):
+    sup_obj.table("users").delete().eq("id",loggedin_trainer_id).execute()
+    return {
+        "msg":"trainer deleted successfully....."
+    }
+
+
 @fastapi_obj.post("/trainer_profiles_create")
 def create_profile(incoming_data_from_create_profile_dailog_box:dict):
     res_from_trainer_profiles_table=sup_obj.table("trainer_profiles2").insert(incoming_data_from_create_profile_dailog_box).execute()
@@ -19,7 +27,8 @@ def create_profile(incoming_data_from_create_profile_dailog_box:dict):
     return {
         "spec":main_res["trainer_spec"],
         "exp":main_res["trainer_exp"],
-        "url":main_res["trainer_linked_url"]
+        "url":main_res["trainer_linked_url"],
+        "img":main_res["profile_img_url"]
     }
 
 
