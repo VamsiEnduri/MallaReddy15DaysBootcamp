@@ -11,6 +11,16 @@ sup_obj=create_client(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)
 # uvicorn filename:obj_name --reload 
 # uvicorn be:fastapi_obj --reload
 
+@fastapi_obj.post("/add_student")
+def add_student__(payload:dict):
+    res=sup_obj.table("students").insert(payload).execute()
+    main_res=res.data[0]
+    return {
+        "data":main_res
+    }
+
+
+
 @fastapi_obj.put("/update_trainer_profile/{incoming_logged_in_trainer_id_for_update_profile}")
 def UpdateProfile__(incoming_logged_in_trainer_id_for_update_profile :str,payload:dict):
     res=sup_obj.table("trainer_profiles2").update(payload).eq("user_id",incoming_logged_in_trainer_id_for_update_profile).execute()
@@ -38,8 +48,7 @@ def create_profile(incoming_data_from_create_profile_dailog_box:dict):
         "url":main_res["trainer_linked_url"],
         "img":main_res["profile_img_url"]
     }
-
-
+  
 @fastapi_obj.post("/login")
 def login__(incoming_data_from_login_form :dict):
     matched_row_from_table=sup_obj.table("users").select("*").eq("email",incoming_data_from_login_form["email"]).eq("password",incoming_data_from_login_form["password"]).eq("role",incoming_data_from_login_form["role"]).execute()

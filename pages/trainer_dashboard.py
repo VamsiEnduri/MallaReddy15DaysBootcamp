@@ -34,7 +34,10 @@ else: # login + role ==Trainer aite
             st.switch_page("pages/trainer_profile.py")
         
     with cl2:
-        st.button("My_Students")    
+        t_s_btn=st.button("My_Students")  
+        if t_s_btn:
+            st.switch_page("pages/trainer_student_profile.py")
+          
 
     cl3,cl4=st.columns(2)
 
