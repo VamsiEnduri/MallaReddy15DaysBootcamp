@@ -10,6 +10,24 @@ sup_obj=create_client(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)
 
 # uvicorn filename:obj_name --reload 
 # uvicorn be:fastapi_obj --reload
+@fastapi_obj.put("/edit_student")
+def edit_student__(incoming_json_dict : dict):
+    res=sup_obj.table("students").update(incoming_json_dict["payload"]).eq("s_id",incoming_json_dict["editable_stu_id"]).execute()
+    main_res=res.json()
+    return {
+        "data":main_res.data[0]
+    }
+
+
+
+@fastapi_obj.delete("/delete_student/{st_id}")
+def delete_student__(st_id :str):
+    res=sup_obj.table("students").delete().eq("s_id",st_id).execute()
+    main_res=res.data[0]
+    return {
+        "id":main_res["s_id"],
+        "name":main_res["name"]
+    }
 
 @fastapi_obj.post("/add_student")
 def add_student__(payload:dict):
@@ -18,8 +36,6 @@ def add_student__(payload:dict):
     return {
         "data":main_res
     }
-
-
 
 @fastapi_obj.put("/update_trainer_profile/{incoming_logged_in_trainer_id_for_update_profile}")
 def UpdateProfile__(incoming_logged_in_trainer_id_for_update_profile :str,payload:dict):

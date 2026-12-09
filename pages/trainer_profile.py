@@ -80,10 +80,8 @@ def UpdateProfile(incoming_logged_in_trainer_id_for_update_profile):
         st.write(res.json())
         st.success("updatedd profile successfullyyy")
         st.rerun()
-            
-            
+               
 cl1,cl2,cl3=st.columns(3)
-
 
 with cl1:
     c_p_btn=st.button("CreateProfile")
